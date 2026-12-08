@@ -865,7 +865,7 @@ function min(a,b) {
   return Math.min(a,b);
 }
 
-function render_month_selector(sel, extra_lasts) {
+function render_month_selector(sel, extra_lasts, include_ytd) {
   if(state.userinfo === null) {
     console.log("Error: no user info");
     return;
@@ -889,6 +889,12 @@ function render_month_selector(sel, extra_lasts) {
     var option = document.createElement("option");
     option.value = "LAST"+lasts[i];
     option.innerText = "the last " + lasts[i] + " days";
+    cNode.appendChild(option);
+  }
+  if(include_ytd) {
+    var option = document.createElement("option");
+    option.value = "YTD";
+    option.innerText = "year to date";
     cNode.appendChild(option);
   }
 
@@ -1083,6 +1089,10 @@ function render_expenses(callback) {
 function get_expenses(dt, selector, callback) {
   if(selector.value.substr(0,4) == "LAST") {
     dt["duration"] = Number(selector.value.substr(4))*3600*24;
+  } else if(selector.value == "YTD") {
+    var now = new Date();
+    dt["start_time"] = new Date(now.getFullYear(), 0, 1).getTime() / 1000;
+    dt["end_time"] = new Date(now.getFullYear()+1, 0, 1).getTime() / 1000;
   } else {
     var parts = selector.value.split("-");
     var year = Number(parts[0]);
@@ -1259,11 +1269,11 @@ function setup() {
         } else {
           state.userinfo = data;
           var emonsel = document.getElementById("expenses-month-sel");
-          emonsel = render_month_selector(emonsel);
+          emonsel = render_month_selector(emonsel, [60]);
           emonsel.onchange = expense_month_selector_changed;
 
           var pmonsel = document.getElementById("pie-month-sel");
-          pmonsel = render_month_selector(pmonsel, [60,90,365]);
+          pmonsel = render_month_selector(pmonsel, [60,90,365], true);
           pmonsel.onchange = pie_month_selector_changed;
         }
       },
