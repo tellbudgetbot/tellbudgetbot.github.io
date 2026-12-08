@@ -83,9 +83,9 @@
             <a class="pure-menu-heading" href="#top">Budget Bot</a>
 
             <ul class="pure-menu-list">
+                <li class="pure-menu-item"><a href="#addexpense" class="pure-menu-link">Add Expense</a></li>
                 <li class="pure-menu-item"><a href="#onthego" class="pure-menu-link">On the Go</a></li>
                 <li class="pure-menu-item"><a href="#balances" class="pure-menu-link">Balances</a></li>
-                <li class="pure-menu-item"><a href="#addexpense" class="pure-menu-link">Add Expense</a></li>
                 <li class="pure-menu-item"><a href="#explore" class="pure-menu-link">Explore</a></li>
                 <li class="pure-menu-item"><a href="#plan" class="pure-menu-link">Plan</a></li>
                 <li class="pure-menu-item"><a href="#view" class="pure-menu-link">Transactions</a></li>
@@ -101,6 +101,22 @@
         <div class="header">
             <h1>Budget Bot</h1>
         </div>
+				<div class="content">
+            <h2 class="content-subhead"><a class='anchor' name='addexpense'>Add Expense</a></h2>
+						<div id="add-expense">
+            <form class="pure-form-stacked" onsubmit="submit_expense(); return false;">
+                <fieldset>
+                <input id="description" autocomplete="off" type="text" data-lpignore="true" placeholder="Description"/>
+                <input id="amount" autocomplete="off" type="text" data-lpignore="true" placeholder="Amount"/>
+                <input id="category" autocomplete="off" class="category-sel" data-lpignore="true" type="text" placeholder="Category"/>
+                <select id="account-sel"></select>
+                <input id="submit-date" data-lpignore="true" type="text" class="datepicker" autocomplete="off" placeholder="Date (default today)"/>
+                <button class="pure-button pure-button-primary">Submit</button>
+                </fieldset>
+            </form>
+						<div id="add-expense-status"></div>
+            </div>
+				</div>
 				<div class="content">
           <h2 class="content-subhead"><a class='anchor' name='onthego'>Budget Bot on the Go</a></h2>
           <p id="connect-messenger">You can easily record your expenses just by talking to Budget Bot on Messenger. Click below to get started.</p>
@@ -124,22 +140,6 @@
 						<div id="balance-content">Loading...</div>
             <div id="warning1"></div>
             <p>Find more information about <a href="help.html#balances">tracking account balances</a>.</p>
-				</div>
-				<div class="content">
-            <h2 class="content-subhead"><a class='anchor' name='addexpense'>Add Expense</a></h2>
-						<div id="add-expense">
-            <form class="pure-form-stacked" onsubmit="submit_expense(); return false;">
-                <fieldset>
-                <input id="description" autocomplete="off" type="text" data-lpignore="true" placeholder="Description"/>
-                <input id="amount" autocomplete="off" type="text" data-lpignore="true" placeholder="Amount"/>
-                <input id="category" autocomplete="off" class="category-sel" data-lpignore="true" type="text" placeholder="Category"/>
-                <select id="account-sel"></select>
-                <input id="submit-date" data-lpignore="true" type="text" class="datepicker" autocomplete="off" placeholder="Date (default today)"/>
-                <button class="pure-button pure-button-primary">Submit</button>
-                </fieldset>
-            </form>
-						<div id="add-expense-status"></div>
-            </div>
 				</div>
 				<div class="content">
             <h2 class="content-subhead"><a class='anchor' name='explore'>Explore</a></h2>
