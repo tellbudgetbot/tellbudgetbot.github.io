@@ -49,54 +49,61 @@ function auth(){
   return {"token": token};
 }
 
+// Fills an account <select> with options. Updates an existing select in
+// place (keeping the same element, its listeners, focus and current choice)
+// and leaves it untouched when the options haven't changed, so periodic
+// refreshes don't reset a choice the user is in the middle of making.
 function render_account_sel(accountsel, accounts, extraOptions){
   if(!extraOptions) {
     extraOptions = [];
   }
-  var cNode = null;
-  var val = null;
-  if(accountsel) {
-    cNode = accountsel.cloneNode(false);
-    val = accountsel.value;
-  } else {
-    cNode = document.createElement("select");
-  }
-  var isValid = false;
-  function addOption(opt) {
-    var option = document.createElement("option");
-    option.value = opt[0];
-    if(opt[0] == val) {
-      isValid = true;
-    }
-    option.innerText = opt[1];
-    cNode.appendChild(option);
-  }
-  for(var idx = 0; idx < extraOptions.length; idx++) {
+  var opts = [];
+  var idx;
+  for(idx = 0; idx < extraOptions.length; idx++) {
     if(extraOptions[idx] === null) {
       // add rest of options at end
       idx++;
       break;
     }
-    addOption(extraOptions[idx]);
+    opts.push(extraOptions[idx]);
   }
   for(var i = 0; i < accounts.length; i++) {
-    addOption(accounts[i]);
+    opts.push(accounts[i]);
   }
   for(; idx < extraOptions.length; idx++) {
-    addOption(extraOptions[idx]);
+    opts.push(extraOptions[idx]);
+  }
+
+  var sel = accountsel || document.createElement("select");
+  var same = sel.options.length === opts.length;
+  for(var j = 0; same && j < opts.length; j++) {
+    same = sel.options[j].value == opts[j][0] && sel.options[j].text == opts[j][1];
+  }
+  if(!same) {
+    var val = sel.value;
+    while(sel.options.length > 0) {
+      sel.remove(0);
+    }
+    var isValid = false;
+    for(var k = 0; k < opts.length; k++) {
+      var option = document.createElement("option");
+      option.value = opts[k][0];
+      option.text = opts[k][1];
+      if(opts[k][0] == val) {
+        isValid = true;
+      }
+      sel.appendChild(option);
+    }
+    if(val && isValid) {
+      sel.value = val;
+    }
   }
   if(accounts.length > 0) {
-    $(cNode).show();
+    $(sel).show();
   } else {
-    $(cNode).hide();
+    $(sel).hide();
   }
-  if(val && isValid) {
-    cNode.value = val;
-  }
-  if(accountsel) {
-    accountsel.parentNode.replaceChild(cNode, accountsel);
-  }
-  return cNode;
+  return sel;
 }
 
 var submit_lock_global = null;
